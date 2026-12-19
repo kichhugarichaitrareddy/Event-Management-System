@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evently | Event Management System</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#738096;--line:#e7ebf2;--nav:#151d32;--blue:#5268e8;--blue2:#7184ff;--green:#159b72;--orange:#e68a32;--red:#d94b61;--shadow:0 12px 32px rgba(31,45,80,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:var(--nav);color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:34px}.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-size:20px;font-weight:800;letter-spacing:-.5px}.brandmark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#8290ff,#5268e8);display:grid;place-items:center;font-size:19px}
+.navlabel{color:#7f8ba7;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;padding:0 12px;margin-bottom:9px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#aab4ca;text-align:left;padding:12px 13px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button.active,.nav button:hover{background:#283452;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;background:#202b46;border:1px solid #34415e;border-radius:14px;padding:15px;color:#cbd3e4;font-size:12px;line-height:1.55}.sidebottom strong{display:block;color:white;margin-bottom:5px}
+main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.topright{display:flex;align-items:center;gap:14px}.avatar{width:35px;height:35px;border-radius:50%;background:#e8ebff;color:#5268e8;display:grid;place-items:center;font-weight:800;font-size:12px}.admin{font-size:12px;font-weight:700}.admin small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.content{padding:32px 34px 48px;max-width:1440px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:25px}.eyebrow{color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:800}.welcome h1{font-size:28px;letter-spacing:-1px;margin:7px 0 5px}.welcome p{margin:0;color:var(--muted);font-size:13px}.primary{border:0;border-radius:10px;padding:11px 16px;color:#fff;background:var(--blue);font-weight:700;font-size:12px;box-shadow:0 6px 14px #5268e833}.primary:hover{background:#4056d7}.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 19px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.staticon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#eef0ff;color:var(--blue);font-size:17px}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:12px}.stat small{color:var(--muted);font-size:11px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px;margin-bottom:20px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panelhead h2{font-size:15px;margin:0}.panelhead p{font-size:11px;color:var(--muted);margin:4px 0 0}.toolbar{display:flex;gap:9px;align-items:center}.search{border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12px;min-width:210px;outline:none}.search:focus,input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5268e81a}
+.eventgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.event{border:1px solid var(--line);border-radius:12px;overflow:hidden}.eventbanner{height:94px;padding:15px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(120deg,#273b72,#7184ff)}.event:nth-child(3n+2) .eventbanner{background:linear-gradient(120deg,#116c72,#4db7a5)}.event:nth-child(3n+3) .eventbanner{background:linear-gradient(120deg,#6b3d83,#c17ab5)}.eventbanner .symbol{font-size:30px;opacity:.9}.pill{font-size:10px;border-radius:20px;padding:5px 9px;background:#ffffff2b;color:#fff}.eventbody{padding:14px}.eventbody h3{margin:0 0 8px;font-size:14px}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:15px 0 7px}.track{height:6px;border-radius:9px;background:#edf0f6;overflow:hidden}.fill{height:100%;border-radius:9px;background:var(--blue)}.eventactions{display:flex;gap:8px;margin-top:14px}.eventactions button{flex:1}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #f0f2f6;font-size:12px}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}.tag.vip{background:#fff3e5;color:#bd701c}.tag.standard{background:#edf0ff;color:#5268e8}.tag.active{background:#e7f7f1;color:#13845f}.tag.full{background:#fff0f1;color:#c7475b}.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.view{display:none}.view.active{display:block}
+.modalback{display:none;position:fixed;inset:0;background:#10182c88;z-index:20;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{width:min(470px,100%);background:#fff;border-radius:16px;padding:23px;box-shadow:0 24px 80px #10182c44;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0;font-size:18px}.close{border:0;background:#f1f3f8;width:30px;height:30px;border-radius:8px;font-size:18px;color:#647087}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:11px;font-weight:700;color:#59657a}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:12px;outline:none;background:#fff}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast{position:fixed;right:24px;bottom:24px;background:#17233d;color:#fff;padding:12px 17px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;z-index:30;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.eventgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{padding:13px 14px;gap:12px}.brand{padding:0 5px}.sidebar .navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.topbar{height:58px;padding:0 17px}.content{padding:23px 16px 35px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:24px}.stats{gap:10px}.stat{padding:14px}.stat strong{font-size:23px}.eventgrid{grid-template-columns:1fr}.panel{padding:15px}.panelhead{align-items:flex-start;flex-direction:column}.toolbar{width:100%}.search{min-width:0;flex:1}.formrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">✦</div> evently</div>
+  <div><div class="navlabel">Workspace</div><nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">▦</span> Dashboard</button>
+    <button data-view="events"><span class="ico">▣</span> Events</button>
+    <button data-view="registrations"><span class="ico">♙</span> Registrations</button>
+  </nav></div>
+  <div class="sidebottom"><strong>Event Management System</strong>Manage events, participant registrations and Standard/VIP callbacks in one place.</div>
+</aside>
+<main>
+<header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Dashboard</b></div><div class="topright"><div class="admin">Event Admin<small>Administrator</small></div><div class="avatar">EA</div></div></header>
+<div class="content">
+<section class="view active" id="dashboard">
+  <div class="welcome"><div><div class="eyebrow">Overview</div><h1>Good day, Event Admin 👋</h1><p>Here's what's happening with your events today.</p></div><button class="primary" onclick="openEventModal()">＋ Create new event</button></div>
+  <div class="stats">
+    <div class="stat"><div class="stathead">Total Events <span class="staticon">▣</span></div><strong id="statEvents">0</strong><small>Events created</small></div>
+    <div class="stat"><div class="stathead">Registrations <span class="staticon">♙</span></div><strong id="statRegs">0</strong><small>Participants registered</small></div>
+    <div class="stat"><div class="stathead">Available Seats <span class="staticon">⌑</span></div><strong id="statSeats">0</strong><small>Across all events</small></div>
+    <div class="stat"><div class="stathead">VIP Registrations <span class="staticon">✧</span></div><strong id="statVip">0</strong><small>Premium participants</small></div>
+  </div>
+  <div class="panel"><div class="panelhead"><div><h2>Recent events</h2><p>Manage your latest events and registrations</p></div><button class="secondary" onclick="showView('events')">View all events →</button></div><div class="eventgrid" id="dashboardEvents"></div></div>
+  <div class="panel"><div class="panelhead"><div><h2>Recent registrations</h2><p>Latest participant activity</p></div><button class="secondary" onclick="showView('registrations')">View history →</button></div><div id="recentTable"></div></div>
+</section>
+<section class="view" id="events">
+  <div class="welcome"><div><div class="eyebrow">Management</div><h1>Events</h1><p>Create and manage your event listings.</p></div><button class="primary" onclick="openEventModal()">＋ Create new event</button></div>
+  <div class="panel"><div class="panelhead"><div><h2>All events</h2><p id="eventCountLabel">0 events</p></div><div class="toolbar"><input class="search" id="eventSearch" placeholder="Search events..." oninput="renderEvents()"/></div></div><div class="eventgrid" id="allEvents"></div></div>
+</section>
+<section class="view" id="registrations">
+  <div class="welcome"><div><div class="eyebrow">Participants</div><h1>Registration history</h1><p>View all Standard and VIP participant registrations.</p></div></div>
+  <div class="panel"><div class="panelhead"><div><h2>All registrations</h2><p id="regCountLabel">0 registrations</p></div><input class="search" id="regSearch" placeholder="Search participant or event..." oninput="renderRegistrations()"/></div><div id="allRegistrations"></div></div>
+</section>
+</div></main></div>
+<div class="modalback" id="eventModal"><div class="modal"><div class="modalhead"><h2>Create event</h2><button class="close" onclick="closeModal('eventModal')">×</button></div><form id="eventForm">
+<div class="field"><label>Event ID</label><input id="eventId" type="number" placeholder="e.g. 101" required></div>
+<div class="field"><label>Event name</label><input id="eventName" placeholder="e.g. Tech Fest 2026" required maxlength="60"></div>
+<div class="formrow"><div class="field"><label>Maximum capacity</label><input id="eventCapacity" type="number" min="1" placeholder="100" required></div><div class="field"><label>Registration type</label><select id="eventType"><option value="Standard">Standard</option><option value="VIP">VIP</option></select></div></div>
+<div class="modalactions"><button type="button" class="secondary" onclick="closeModal('eventModal')">Cancel</button><button class="primary" type="submit">Create event</button></div></form></div></div>
+<div class="modalback" id="registerModal"><div class="modal"><div class="modalhead"><h2>Register participant</h2><button class="close" onclick="closeModal('registerModal')">×</button></div><form id="registerForm"><input id="registerEventId" type="hidden">
+<div class="field"><label>Participant name</label><input id="participantName" placeholder="Enter full name" required maxlength="60"></div>
+<div class="field"><label>Registration category</label><select id="registrationType"><option value="Standard">Standard</option><option value="VIP">VIP</option></select></div>
+<div id="vipNote" style="display:none;background:#fff7eb;color:#9b641f;padding:10px;border-radius:9px;font-size:11px">✧ VIP includes a welcome drink and front-row seat reservation.</div>
+<div class="modalactions"><button type="button" class="secondary" onclick="closeModal('registerModal')">Cancel</button><button class="primary" type="submit">Confirm registration</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const starterEvents=[
+ {id:101,name:"Tech Fest 2026",capacity:120,type:"VIP",active:true,created:Date.now()-86400000},
+ {id:102,name:"Design & Innovation Summit",capacity:80,type:"Standard",active:true,created:Date.now()-43200000},
+ {id:103,name:"Cyber Security Workshop",capacity:60,type:"Standard",active:true,created:Date.now()}
+];
+let events=JSON.parse(localStorage.getItem("evently_events")||"null")||starterEvents;
+let registrations=JSON.parse(localStorage.getItem("evently_regs")||"[]");
+let nextReg=Number(localStorage.getItem("evently_next")||1001);
+function save(){localStorage.setItem("evently_events",JSON.stringify(events));localStorage.setItem("evently_regs",JSON.stringify(registrations));localStorage.setItem("evently_next",String(nextReg))}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));document.getElementById("crumb").textContent=name[0].toUpperCase()+name.slice(1);render()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function used(e){return registrations.filter(r=>r.eventId===e.id).length}
+function eventCard(e){const n=used(e),pct=Math.min(100,Math.round(n/e.capacity*100));return `<article class="event"><div class="eventbanner"><span class="pill">${e.active?"● Active":"Inactive"}</span><span class="symbol">${e.type==="VIP"?"✧":"✦"}</span></div><div class="eventbody"><h3>${escapeHtml(e.name)}</h3><div class="meta"><span>▣ #${e.id}</span><span>♙ ${n} registered</span><span>⌑ ${e.capacity} seats</span></div><div class="progressrow"><span>Seat availability</span><b>${e.capacity-n} left</b></div><div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="eventactions"><button class="primary" onclick="openRegister(${e.id})" ${n>=e.capacity?"disabled":""}>Register</button><button class="secondary" onclick="eventDetails(${e.id})">Details</button></div></div></article>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function table(rows){if(!rows.length)return '<div class="empty">No registrations yet. Add a participant to get started.</div>';return `<div class="tablewrap"><table><thead><tr><th>Reg. ID</th><th>Participant</th><th>Event</th><th>Category</th><th>Benefits</th></tr></thead><tbody>${rows.map(r=>{const e=events.find(x=>x.id===r.eventId);return `<tr><td>#${r.id}</td><td><b>${escapeHtml(r.name)}</b></td><td>${e?escapeHtml(e.name):"Event removed"}</td><td><span class="tag ${r.type.toLowerCase()}">${r.type}</span></td><td>${r.type==="VIP"?"Welcome drink · Front row":"Standard access"}</td></tr>`}).join("")}</tbody></table></div>`}
+function render(){const total=registrations.length, vip=registrations.filter(r=>r.type==="VIP").length;document.getElementById("statEvents").textContent=events.length;document.getElementById("statRegs").textContent=total;document.getElementById("statSeats").textContent=events.reduce((s,e)=>s+Math.max(0,e.capacity-used(e)),0);document.getElementById("statVip").textContent=vip;
+document.getElementById("dashboardEvents").innerHTML=events.length?events.slice(0,3).map(eventCard).join(""):'<div class="empty">No events created yet.</div>';document.getElementById("recentTable").innerHTML=table(registrations.slice(-4).reverse());renderEvents();renderRegistrations()}
+function renderEvents(){const q=(document.getElementById("eventSearch")?.value||"").toLowerCase();const list=events.filter(e=>e.name.toLowerCase().includes(q)||String(e.id).includes(q));document.getElementById("eventCountLabel").textContent=`${events.length} event${events.length===1?"":"s"}`;document.getElementById("allEvents").innerHTML=list.length?list.map(eventCard).join(""):'<div class="empty">No matching events found.</div>'}
+function renderRegistrations(){const q=(document.getElementById("regSearch")?.value||"").toLowerCase();const list=registrations.filter(r=>r.name.toLowerCase().includes(q)||String(r.id).includes(q)||(events.find(e=>e.id===r.eventId)?.name||"").toLowerCase().includes(q));document.getElementById("regCountLabel").textContent=`${registrations.length} registration${registrations.length===1?"":"s"}`;document.getElementById("allRegistrations").innerHTML=table(list.slice().reverse())}
+function openEventModal(){document.getElementById("eventForm").reset();document.getElementById("eventModal").classList.add("show")}
+function openRegister(id){const e=events.find(x=>x.id===id);if(!e)return;if(used(e)>=e.capacity){toast("This event is full.");return}document.getElementById("registerForm").reset();document.getElementById("registerEventId").value=id;document.getElementById("registerModal").classList.add("show");updateVipNote()}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+document.getElementById("registrationType").addEventListener("change",updateVipNote);
+function updateVipNote(){document.getElementById("vipNote").style.display=document.getElementById("registrationType").value==="VIP"?"block":"none"}
+document.getElementById("eventForm").addEventListener("submit",e=>{e.preventDefault();const id=Number(document.getElementById("eventId").value),name=document.getElementById("eventName").value.trim(),capacity=Number(document.getElementById("eventCapacity").value),type=document.getElementById("eventType").value;if(events.some(x=>x.id===id)){toast("That event ID already exists.");return}if(capacity<1){toast("Capacity must be at least 1.");return}events.push({id,name,capacity,type,active:true,created:Date.now()});save();closeModal("eventModal");render();toast("Event created successfully!")});
+document.getElementById("registerForm").addEventListener("submit",e=>{e.preventDefault();const eventId=Number(document.getElementById("registerEventId").value),event=events.find(x=>x.id===eventId),name=document.getElementById("participantName").value.trim(),type=document.getElementById("registrationType").value;if(!event||used(event)>=event.capacity){toast("Registration unavailable: event is full.");return}const callback=type==="VIP"?vipRegistration:standardRegistration;triggerCallback(callback,event,name);save();closeModal("registerModal");render()});
+// Callback dispatcher: selects and invokes the event-specific registration behaviour.
+function triggerCallback(callback,event,participant){if(typeof callback==="function")callback(event,participant)}
+function standardRegistration(event,name){const record={id:nextReg++,eventId:event.id,name,type:"Standard",welcomeDrink:false,frontRow:false};registrations.push(record);toast(`Standard registration confirmed · #${record.id}`)}
+function vipRegistration(event,name){const record={id:nextReg++,eventId:event.id,name,type:"VIP",welcomeDrink:true,frontRow:true};registrations.push(record);toast(`VIP registration confirmed · #${record.id}`)}
+function eventDetails(id){const e=events.find(x=>x.id===id);if(e)toast(`${e.name}: ${used(e)} / ${e.capacity} registered · ${e.capacity-used(e)} seats left`)}
+// Use the dispatcher to demonstrate runtime callback selection.
+const originalSubmit=document.getElementById("registerForm").onsubmit;
+render();
+</script>
+</body>
+</html>
